@@ -1,0 +1,54 @@
+# denizen.dolonia.cloud
+# Public marketing pages are allowed. The office app, APIs, and account paths are not for crawlers.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /mcp/
+Disallow: /office
+Disallow: /office/
+Disallow: /index.html
+Disallow: /crm
+Disallow: /crm/
+Disallow: /business-studio
+Disallow: /studio-board
+Disallow: /src/
+Disallow: /data/
+Disallow: /scripts/
+Disallow: /infra/
+Disallow: /config/
+Disallow: /mcps/
+Disallow: /jelly/
+Disallow: /layouts/
+Disallow: /desktop/releases/
+Disallow: /discord-map
+Disallow: /discord-commands
+Disallow: /llm-usage
+Disallow: /docs/
+Allow: /docs/TELEMETRY.md
+
+Sitemap: https://denizen.dolonia.cloud/sitemap.xml
