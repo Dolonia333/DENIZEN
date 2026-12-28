@@ -326,17 +326,12 @@
         0%, 100% { transform: translateY(0); }
         50% { transform: translateY(-4px); }
       }
-      @keyframes denizen-onb-blink {
-        0%, 46%, 54%, 100% { transform: scaleY(1); }
-        50% { transform: scaleY(0.12); }
-      }
       @keyframes denizen-onb-corner-in {
         from { opacity: 0; transform: translate(28px, 18px) rotate(6deg) scale(0.92); }
         to { opacity: 1; transform: translate(0, 0) rotate(3deg) scale(1); }
       }
       @media (prefers-reduced-motion: reduce) {
         #${OVERLAY_ID} .onb-buzz-phone,
-        #${OVERLAY_ID} .onb-buzz-eye { animation: none !important; }
         #${OVERLAY_ID} .onb-buzz--corner { animation: none !important; }
       }
       #${OVERLAY_ID} {
@@ -489,7 +484,7 @@
         width: 52px;
         height: 66px;
         border-radius: 12px 12px 16px 16px;
-        background: #1e293b;
+        background: #2E333C;
         border: 3px solid #020617;
         box-shadow: inset 0 2px 0 rgba(255,255,255,0.1), 3px 4px 0 #020617;
         display: flex;
@@ -517,30 +512,20 @@
         width: 9px;
         height: 9px;
         border-radius: 50%;
-        background: #f87171;
+        background: #FF7A70;
         border: 2px solid #020617;
       }
       #${OVERLAY_ID} .onb-buzz-screen {
-        width: 32px;
-        height: 22px;
+        width: 42px;
+        height: 26px;
         border-radius: 4px;
-        background: #38bdf8;
-        border: 2px solid #020617;
+        background: #2E6BF0;
+        border: 1px solid #020617;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 5px;
+        gap: 0;
       }
-      #${OVERLAY_ID} .onb-buzz-eye {
-        width: 5px;
-        height: 7px;
-        border-radius: 2px;
-        background: #0b1220;
-        transform-origin: center;
-        animation: denizen-onb-blink 3.6s ease-in-out infinite;
-      }
-      #${OVERLAY_ID} .onb-buzz-eye:nth-child(2) { animation-delay: 0.12s; }
-      #${OVERLAY_ID} .onb-buzz-pad {
         display: grid;
         grid-template-columns: repeat(3, 5px);
         gap: 2px;
@@ -1071,8 +1056,7 @@
         <div class="onb-buzz-phone">
           <span class="onb-buzz-antenna"></span>
           <div class="onb-buzz-screen">
-            <span class="onb-buzz-eye"></span>
-            <span class="onb-buzz-eye"></span>
+            ${(globalThis.DenizenBuzzSignalEyes ? globalThis.DenizenBuzzSignalEyes.markup('idle') : '')}
           </div>
           <div class="onb-buzz-pad">
             <span></span><span></span><span></span>

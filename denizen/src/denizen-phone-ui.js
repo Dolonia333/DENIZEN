@@ -193,8 +193,7 @@
       + '<span class="dzp-fab-buzz">'
       + '<span class="dzp-fab-buzz-antenna"></span>'
       + '<span class="dzp-fab-buzz-screen">'
-      + '<span class="dzp-fab-buzz-eye"></span>'
-      + '<span class="dzp-fab-buzz-eye"></span>'
+      + (globalThis.DenizenBuzzSignalEyes ? globalThis.DenizenBuzzSignalEyes.markup('idle') : '')
       + '</span>'
       + '<span class="dzp-fab-buzz-pad">'
       + '<i></i><i></i><i></i><i></i><i></i><i></i>'
@@ -755,10 +754,6 @@
         0%, 100% { transform: translateY(0) rotate(3deg); }
         50% { transform: translateY(-5px) rotate(3deg); }
       }
-      @keyframes dzp-fab-blink {
-        0%, 46%, 54%, 100% { transform: scaleY(1); }
-        50% { transform: scaleY(0.12); }
-      }
       @keyframes dzp-fab-antenna {
         0%, 100% { background: #f87171; transform: scale(1); }
         50% { background: #fca5a5; transform: scale(1.15); }
@@ -850,7 +845,7 @@
         height: 66px;
         border-radius: 12px 12px 16px 16px;
         border: 3px solid #020617;
-        background: #1e293b;
+        background: #2E333C;
         box-shadow:
           inset 0 2px 0 rgba(255, 255, 255, 0.12),
           3px 4px 0 #020617;
@@ -880,30 +875,21 @@
         width: 9px;
         height: 9px;
         border-radius: 50%;
-        background: #f87171;
+        background: #FF7A70;
         border: 2px solid #020617;
         animation: dzp-fab-antenna 1.4s ease-in-out infinite;
       }
       #${FAB_ID} .dzp-fab-buzz-screen {
-        width: 32px;
-        height: 22px;
+        width: 44px;
+        height: 26px;
         border-radius: 4px;
-        background: #38bdf8;
-        border: 2px solid #020617;
+        background: #2E6BF0;
+        border: 1px solid #020617;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 5px;
+        gap: 0;
       }
-      #${FAB_ID} .dzp-fab-buzz-eye {
-        width: 5px;
-        height: 7px;
-        border-radius: 2px;
-        background: #0b1220;
-        transform-origin: center;
-        animation: dzp-fab-blink 3.6s ease-in-out infinite;
-      }
-      #${FAB_ID} .dzp-fab-buzz-eye:nth-child(2) { animation-delay: 0.12s; }
       #${FAB_ID} .dzp-fab-buzz-pad {
         display: grid;
         grid-template-columns: repeat(3, 5px);
@@ -973,7 +959,6 @@
       }
       @media (prefers-reduced-motion: reduce) {
         #${FAB_ID} .dzp-fab-buzz,
-        #${FAB_ID} .dzp-fab-buzz-eye,
         #${FAB_ID} .dzp-fab-buzz-antenna::after,
         #${FAB_ID} .dzp-fab-buzz-stage {
           animation: none !important;
