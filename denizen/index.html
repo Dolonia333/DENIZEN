@@ -777,14 +777,15 @@
     <script src="./src/mobile-controls.js?v=mapFill10" defer></script>
     <script src="./src/mobile-sidebar.js?v=mobme12city" defer></script>
     <!-- Visitor session + assistant claim (before player chat) -->
-    <script src="./src/visitor-session.js?v=hqPassKbd1" defer></script>
+    <script src="./src/buzz-signal-eyes.js?v=signal1" defer></script>
+    <script src="./src/visitor-session.js?v=hqPassKbd1-signal1" defer></script>
     <script src="./src/visitor-demo-account-prompt.js?v=demoacct1" defer></script>
     <script src="./src/visitor-client-platform.js?v=plat1" defer></script>
     <script src="./src/visitor-profile-ui.js?v=prof2" defer></script>
     <script src="./src/visitor-account-panel.js?v=acct9" defer></script>
     <script src="./src/visitor-node-ui.js?v=node26pair" defer></script>
     <script src="./src/visitor-desktop-pairing.js?v=pair4" defer></script>
-    <script src="./src/visitor-onboarding.js?v=buzzTour9" defer></script>
+    <script src="./src/visitor-onboarding.js?v=buzzTour10" defer></script>
     <script src="./src/visitor-capabilities-guide.js?v=guide2" defer></script>
     <script src="./src/visitor-superuser-onboarding.js?v=suTourOff1" defer></script>
     <script src="./src/visitor-claim-ui.js?v=frameClaim1" defer></script>
@@ -802,7 +803,7 @@
     <!-- Lazy loader — must run before phone UI -->
     <script src="./src/denizen-lazy-scripts.js?v=icons3" defer></script>
     <!-- In-game smartphone HUD -->
-    <script src="./src/denizen-phone-ui.js?v=phone42nexen" defer></script>
+    <script src="./src/denizen-phone-ui.js?v=phone43nexen" defer></script>
     <script src="./src/buzz-capture.js?v=buzz14" defer></script>
     <script src="./src/work-rail.js?v=mapSpace1" defer></script>
     <script src="./src/corner-hud-autohide.js?v=corner14note" defer></script>
@@ -819,6 +820,12 @@
     <!-- Game scene LAST among deferred scripts (needs roster/pathfinding/etc.) -->
     <script src="./src/walk-facing.js?v=walkFix1" defer></script>
     <script src="./office-scene.js?v=engineTools1" defer></script>
+    <style>
+      #denizen-hosting-footer { position: relative; z-index: 5; flex: none; margin: 3px 0 -6px; text-align: center; font: 10px/12px "IBM Plex Sans", system-ui, sans-serif; }
+      #denizen-hosting-footer a { color: #cbd5e1; opacity: .72; text-decoration: none; }
+      #denizen-hosting-footer a:hover, #denizen-hosting-footer a:focus-visible { opacity: 1; text-decoration: underline; }
+      html.denizen-touch #denizen-hosting-footer { margin: 0; padding: 2px 4px; background: #020617; }
+    </style>
   </head>
   <body>
     <div id="denizen-night-city" aria-hidden="true" data-tod="day">
@@ -836,6 +843,7 @@
       </div>
       <div class="dz-frame-corners" aria-hidden="true"></div>
       <div id="game-container"></div>
+      <footer id="denizen-hosting-footer"><a href="https://dolonia.cloud" target="_blank" rel="noopener noreferrer">Hosted by Dolonia Data Tech</a></footer>
     </div>
     <script>
       /* Snap the playfield to a whole-pixel 16:9 of the 1280×720 buffer. */

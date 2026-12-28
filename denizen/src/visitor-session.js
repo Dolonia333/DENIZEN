@@ -416,10 +416,6 @@
         0%, 100% { transform: scale(1) rotate(-2deg); }
         50% { transform: scale(1.05) rotate(1deg); }
       }
-      @keyframes denizen-vis-blink {
-        0%, 46%, 54%, 100% { transform: scaleY(1); }
-        50% { transform: scaleY(0.12); }
-      }
       @media (prefers-reduced-motion: reduce) {
         #denizen-visitor-name-modal,
         #denizen-visitor-name-modal .vis-card,
@@ -429,8 +425,7 @@
           animation: none !important;
         }
         #denizen-visitor-name-modal .vis-lobby-phone,
-        #denizen-visitor-name-modal .vis-lobby-bubble,
-        #denizen-visitor-name-modal .vis-lobby-eye {
+        #denizen-visitor-name-modal .vis-lobby-bubble {
           animation: none !important;
         }
       }
@@ -640,7 +635,7 @@
         width: 68px;
         height: 84px;
         border-radius: 12px 12px 16px 16px;
-        background: #1e293b;
+        background: #2E333C;
         border: 3px solid #020617;
         box-shadow:
           inset 0 2px 0 rgba(255, 255, 255, 0.1),
@@ -672,33 +667,20 @@
         width: 9px;
         height: 9px;
         border-radius: 50%;
-        background: #f87171;
+        background: #FF7A70;
         border: 2px solid #020617;
       }
       #denizen-visitor-name-modal .vis-lobby-screen,
       #denizen-demo-account-modal .vis-lobby-screen {
-        width: 42px;
+        width: 48px;
         height: 30px;
         border-radius: 5px;
-        background: #38bdf8;
+        background: #2E6BF0;
         border: 2px solid #020617;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 7px;
-      }
-      #denizen-visitor-name-modal .vis-lobby-eye,
-      #denizen-demo-account-modal .vis-lobby-eye {
-        width: 6px;
-        height: 8px;
-        border-radius: 2px;
-        background: #0b1220;
-        transform-origin: center;
-        animation: denizen-vis-blink 3.6s ease-in-out infinite;
-      }
-      #denizen-visitor-name-modal .vis-lobby-eye:nth-child(2),
-      #denizen-demo-account-modal .vis-lobby-eye:nth-child(2) {
-        animation-delay: 0.12s;
+        gap: 0;
       }
       #denizen-visitor-name-modal .vis-lobby-pad,
       #denizen-demo-account-modal .vis-lobby-pad {
@@ -1167,9 +1149,9 @@
         flex-shrink: 0;
       }
       html.denizen-touch #denizen-visitor-name-modal .vis-mascot:not(.vis-mascot--quiet) .vis-lobby-screen {
-        width: 34px;
-        height: 24px;
-        gap: 5px;
+        width: 42px;
+        height: 26px;
+        gap: 0;
       }
       html.denizen-touch #denizen-visitor-name-modal .vis-mascot:not(.vis-mascot--quiet) .vis-lobby-pad {
         grid-template-columns: repeat(3, 6px);
@@ -2536,8 +2518,7 @@
         <div class="vis-lobby-phone">
           <span class="vis-lobby-antenna"></span>
           <div class="vis-lobby-screen">
-            <span class="vis-lobby-eye"></span>
-            <span class="vis-lobby-eye"></span>
+            ${(globalThis.DenizenBuzzSignalEyes ? globalThis.DenizenBuzzSignalEyes.markup('idle') : '')}
           </div>
           <div class="vis-lobby-pad">
             <span></span><span></span><span></span>

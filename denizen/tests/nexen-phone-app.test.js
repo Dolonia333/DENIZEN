@@ -44,7 +44,7 @@ describe('NEXEN phone app', () => {
 
   it('bumps the phone UI cache buster for NEXEN', () => {
     const idx = read('index.html');
-    assert.match(idx, /denizen-phone-ui\.js\?v=phone42nexen/);
+    assert.match(idx, /denizen-phone-ui\.js\?v=phone43nexen/);
   });
 
   it('exposes org-scoped store helpers', () => {
